@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minh Pham | CS + Math @ UMN: Distributed Systems, ML Systems, Platform Engineering</title>
-    <meta name="description" content="Minh Pham is a Computer Science and Mathematics student at the University of Minnesota building distributed systems, data platforms, ML infrastructure, and low-level software. Summer 2026: DevSecOps Engineering Intern at VietinBank.">
+    <title>Minh Pham | CS + Math @ UMN: GPU, ML, Linux, and Distributed Systems</title>
+    <meta name="description" content="Minh Pham is a Computer Science and Mathematics student at the University of Minnesota building and measuring GPU, ML, Linux, and distributed systems.">
     <link rel="canonical" href="https://minhpham06.com/">
     <link rel="alternate" type="application/rss+xml" title="Minh Pham — Engineering Writing" href="/feed.xml">
     <meta property="og:title" content="Minh Pham | CS + Math @ UMN">
-    <meta property="og:description" content="Distributed systems, ML infrastructure, data platforms, and low-level software, with an emphasis on reliability, observability, security, and reproducibility.">
+    <meta property="og:description" content="GPU execution and tuning, efficient computer vision, Linux drivers, and distributed systems, with an emphasis on measurement and reproducibility.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://minhpham06.com/">
     <meta property="og:image" content="https://minhpham06.com/static/avatar.jpg">
@@ -52,10 +52,10 @@
         <main class="main-content main-content--home">
             <section class="dashboard-card home-hero-proof-card" aria-labelledby="home-hero-name">
                 <h1 id="home-hero-name" class="home-hero-name">Minh Pham</h1>
-                <p class="home-hero-role">CS + Math @ UMN: Distributed Systems &middot; ML Systems &middot; Platform Engineering</p>
+                <p class="home-hero-role">CS + Math @ UMN: ML Systems &middot; GPU Computing &middot; Linux &middot; Distributed Systems</p>
                 <div class="home-hero-copy">
-                    <p>I build distributed systems, data platforms, ML infrastructure, and low-level software, with an emphasis on reliability, observability, security, and reproducibility.</p>
-                    <p>Summer 2026: DevSecOps Engineering Intern at VietinBank, plus independent work in event-driven systems, data lakehouses, and Linux kernel internals.</p>
+                    <p>I build and measure software close to the hardware: GPU execution and tuning, efficient computer-vision inference, Linux drivers, and distributed systems.</p>
+                    <p>My work focuses on understanding performance, validating behavior, and making engineering results reproducible.</p>
                 </div>
                 <div class="home-hero-cta">
                     <a href="projects.html" class="btn btn-hero btn-hero-primary">View Projects</a>
@@ -67,7 +67,7 @@
                     <div class="proof-item"><span class="proof-item-label">Education</span><span class="proof-item-value">CS + Math @ UMN</span></div>
                     <div class="proof-item"><span class="proof-item-label">Summer 2026</span><span class="proof-item-value">DevSecOps Intern, VietinBank</span></div>
                     <div class="proof-item"><span class="proof-item-label">Prior</span><span class="proof-item-value">FPT Software Intern</span></div>
-                    <div class="proof-item"><span class="proof-item-label">Focus</span><span class="proof-item-value">Systems &middot; Data &middot; ML &middot; Linux</span></div>
+                    <div class="proof-item"><span class="proof-item-label">Focus</span><span class="proof-item-value">GPU &middot; ML Systems &middot; Linux &middot; Distributed Systems</span></div>
                 </div>
             </section>
 
@@ -76,17 +76,17 @@
                 <div class="home-featured-grid">
                     <article class="dashboard-card featured-project-card">
                         <div class="featured-project-header">
-                            <h3 class="featured-project-title">ForgeCI</h3>
-                            <span class="featured-project-tag">Distributed CI</span>
+                            <h3 class="featured-project-title">ConstraintForge</h3>
+                            <span class="featured-project-tag">GPU Execution</span>
                         </div>
-                        <p class="featured-project-desc">A distributed CI engine built from scratch in Go, centered on coordinating remote work without letting stale runners corrupt durable state.</p>
+                        <p class="featured-project-desc">A Rust-first typed graph executor with CPU reference execution, wgpu/WGSL kernels, and bounded offline autotuning.</p>
                         <ul class="featured-project-highlights">
-                            <li>Fenced leases protect durable state; exact revisions and restart tests provide evidence</li>
-                            <li>Scope: self-hosted systems study, not a hosted multi-tenant CI service</li>
+                            <li>Five Apple M5 sessions found stable large-workload selection and variable small-workload selection</li>
+                            <li>Scope: one-device descriptive pilot, not a production compiler or universal speedup claim</li>
                         </ul>
                         <div class="featured-project-actions">
-                            <a href="projects/forgeci.html" class="project-link">Case Study</a>
-                            <a href="https://github.com/nhatminh06/forgeci" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="projects/constraintforge.html" class="project-link">Case Study</a>
+                            <a href="https://github.com/nhatminh06/constraintforge" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </article>
                     <article class="dashboard-card featured-project-card">
@@ -106,17 +106,17 @@
                     </article>
                     <article class="dashboard-card featured-project-card">
                         <div class="featured-project-header">
-                            <h3 class="featured-project-title">CommerceCore</h3>
-                            <span class="featured-project-tag">Backend Correctness</span>
+                            <h3 class="featured-project-title">Linux Virtual Accelerator</h3>
+                            <span class="featured-project-tag">Kernel Driver</span>
                         </div>
-                        <p class="featured-project-desc">A Spring backend for studying checkout correctness when inventory is contended, messages are redelivered, and a remote payment result is ambiguous.</p>
+                        <p class="featured-project-desc">A software-only Linux misc driver with synchronous ioctls, bounded asynchronous submission, per-open completions, and poll integration.</p>
                         <ul class="featured-project-highlights">
-                            <li>Concurrency and failure tests validate idempotency, outbox delivery, and reconciliation</li>
-                            <li>Scope: one-merchant correctness laboratory, not a complete storefront</li>
+                            <li>The final QEMU workflow passed 28 orchestration checks, including static 32-bit compatibility</li>
+                            <li>Scope: educational control-path model; QEMU timings are not physical accelerator performance</li>
                         </ul>
                         <div class="featured-project-actions">
-                            <a href="projects/commercecore.html" class="project-link">Case Study</a>
-                            <a href="https://github.com/nhatminh06/commercecore" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="projects/linux-virtual-accelerator.html" class="project-link">Case Study</a>
+                            <a href="https://github.com/nhatminh06/linux-virtual-accelerator" class="project-link" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
                     </article>
                     <article class="dashboard-card featured-project-card">
@@ -145,7 +145,7 @@
                         <div class="skill-tile">
                             <h4 class="skill-tile-title">Languages</h4>
                             <div class="skill-tile-tags">
-                                <span>Python</span><span>Go</span><span>Java</span><span>C</span><span>SQL</span>
+                                <span>Python</span><span>Rust</span><span>C</span><span>C++</span><span>Go</span><span>SQL</span>
                             </div>
                         </div>
                         <div class="skill-tile">
@@ -161,21 +161,21 @@
                             </div>
                         </div>
                         <div class="skill-tile">
-                            <h4 class="skill-tile-title">Security / Observability</h4>
+                            <h4 class="skill-tile-title">ML / GPU</h4>
                             <div class="skill-tile-tags">
-                                <span>Vault</span><span>Istio</span><span>Trivy</span><span>Grafana</span>
+                                <span>PyTorch</span><span>CUDA</span><span>wgpu</span><span>WGSL</span><span>OpenCV</span>
                             </div>
                         </div>
                         <div class="skill-tile">
-                            <h4 class="skill-tile-title">Data / ML</h4>
+                            <h4 class="skill-tile-title">Data / MLOps</h4>
                             <div class="skill-tile-tags">
-                                <span>PyTorch</span><span>Iceberg</span><span>dbt</span><span>Airflow</span>
+                                <span>Iceberg</span><span>Trino</span><span>dbt</span><span>Airflow</span><span>MLflow</span>
                             </div>
                         </div>
                         <div class="skill-tile">
                             <h4 class="skill-tile-title">Systems</h4>
                             <div class="skill-tile-tags">
-                                <span>Linux</span><span>QEMU</span><span>GDB</span><span>Kernel modules</span>
+                                <span>Linux</span><span>QEMU</span><span>GDB</span><span>TCP/IP</span><span>Kernel modules</span>
                             </div>
                         </div>
                     </div>
@@ -183,16 +183,16 @@
                 <div class="dashboard-card right-card">
                     <h3 class="about-title">About</h3>
                     <p class="about-description">
-                        I'm a Computer Science and Mathematics student at the University of Minnesota, Twin Cities, building distributed systems, data platforms, ML infrastructure, and low-level software.
+                        I'm a Computer Science and Mathematics student at the University of Minnesota, Twin Cities, working across GPU execution, ML systems, Linux, and distributed software.
                     </p>
                     <p class="about-description">
-                        I care about what happens after code ships: reliability, testing, security, observability, and reproducibility. My interests span backend engineering, distributed systems, platform engineering, DevSecOps, data engineering, ML systems, and Linux.
+                        I care about what measurements mean, where abstractions stop matching hardware, and how to preserve enough evidence for someone else to reproduce a result.
                     </p>
                     <h3 class="goals-title">Direction</h3>
                     <ul class="goals-list">
-                        <li>Ship systems that hold up under failure, not just under a demo</li>
-                        <li>Go deeper on distributed systems, data platforms, and ML infrastructure</li>
-                        <li>Keep building in public: real repos, real trade-offs, real bugs</li>
+                        <li>Study GPU scheduling, hardware-aware optimization, and efficient inference</li>
+                        <li>Keep building at the Linux and distributed-systems layers</li>
+                        <li>Use bounded experiments and publish the evidence behind conclusions</li>
                     </ul>
                 </div>
             </section>

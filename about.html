@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minh Pham - About</title>
-    <meta name="description" content="Minh Pham is a Computer Science and Mathematics student at the University of Minnesota building distributed systems, data platforms, ML infrastructure, and low-level software.">
+    <meta name="description" content="How Minh Pham's work broadened from applications and platform reliability into distributed systems, Linux, GPU execution, and reproducible performance experiments.">
     <link rel="canonical" href="https://minhpham06.com/about.html">
     <meta property="og:title" content="About | Minh Pham">
     <meta property="og:description" content="What happens after the merge, and why the invisible half of software is the part I keep coming back to.">
@@ -31,10 +31,10 @@
         <main class="main-content about-page">
             <div class="section-intro section-intro--about">
                 <h1 class="section-title">About Me</h1>
-                <p class="section-subtitle">What happens after the merge, and why the invisible half of software is the part I keep coming back to.</p>
+                <p class="section-subtitle">From applications and platform reliability to systems close to the hardware.</p>
             </div>
 
-            <p class="about-kicker">The gap between a green build and a calm week in production is where I spend my attention.</p>
+            <p class="about-kicker">I keep following software downward: from the interface, through services and infrastructure, to the operating system and hardware.</p>
 
             <section class="about-content about-content--editorial">
                 <div class="about-image">
@@ -43,33 +43,33 @@
 
                 <div class="about-text about-text--editorial">
                     <div class="about-reading-section">
-                        <p class="about-lead">I began with applications, then kept following their failure boundaries downward: backend transactions, deployment systems, distributed coordination, storage, and network protocols.</p>
-                        <p>ForgeCI, QuorumKV, CommerceCore, and PgSentry now shape most of my questions: who owns work after a timeout, what survives a crash, what a retry means, and which mechanism can actually recover lost state.</p>
+                        <p class="about-lead">I began with full-stack applications, then followed their failure boundaries into backend transactions, deployment systems, distributed coordination, storage, network protocols, Linux, and GPU execution.</p>
+                        <p>That progression was cumulative rather than a career change. The questions from backend work—what is measured, what survives failure, and what evidence supports a claim—now shape how I approach kernels and performance experiments too.</p>
                     </div>
 
                     <div class="about-reading-section">
-                        <p>I'm Minh Pham, a Computer Science and Mathematics student at the University of Minnesota, Twin Cities. I work across distributed systems, backend and database correctness, systems programming, and ML systems.</p>
-                        <p>Over time I cared less about &ldquo;did I ship a feature&rdquo; and more about how software is tested, packaged, deployed, watched, patched, scaled, and handed off. A feature that cannot be deployed safely is not really done. That is the shift for me: not abandoning building, but widening the frame from one service to the whole system around it, and then further, to how that system fails, how it recovers, and how the data flowing through it stays trustworthy.</p>
+                        <p>I'm Minh Pham, a Computer Science and Mathematics student at the University of Minnesota, Twin Cities. My current work spans ML systems, GPU computing, Linux and low-level systems, efficient computer vision, and distributed software.</p>
+                        <p>ConstraintForge pushed me to separate deterministic scheduling from offline tuning and to treat repeated measurements as evidence with limits. TensorForge made the gap between an analytical model and a real GPU explicit. Linux Virtual Accelerator moved the same discipline into queue ownership, per-open state, and compatibility testing inside a QEMU guest.</p>
                     </div>
 
                     <div class="about-reading-section">
-                        <p>I like dependable systems. I like automation because it removes fragile manual steps people forget under stress. I like observability because it tells the truth when assumptions are wrong. Distributed systems push me to think past one service: message ordering, retries, idempotency, partial failure, and how pieces fail together instead of alone. Reliability, to me, means designing for conditions that are messy, concurrent, and real.</p>
-                        <p>School helped with that. Operating systems and networking gave me a feel for what the machine is actually doing. Algorithms and mathematics trained me to notice trade-offs, costs, and edge cases. I think about failure modes and efficiency more than I used to, and I want explanations that are clear enough to hold up when something breaks at night.</p>
+                        <p>Distributed systems taught me to reason about retries, partial failure, and ownership. Operating systems and networking made those concerns concrete in queues, file descriptors, packets, and memory. Mathematics gives me a language for assumptions and variability, especially when a benchmark result is tempting to overgeneralize.</p>
+                        <p>I am increasingly interested in research-oriented engineering: freezing a protocol, preserving raw measurements, reproducing an analysis, and stating what an experiment does not establish. I am not presenting this work as peer-reviewed research; it is a direction I am building toward through public, bounded experiments.</p>
                     </div>
 
                     <blockquote class="about-callout">
-                        <p>Speed without safety is brittle. If we ship fast, we should know what we are trusting.</p>
+                        <p>A measurement is useful only when I can explain how it was produced and where it stops applying.</p>
                     </blockquote>
 
                     <div class="about-reading-section">
-                        <p>When I work, I think about the full loop: build, test, deploy, observe, improve. I work in small steps because big surprises rarely help anyone. I expect failures to happen; the point is to learn from them. Logs, a broken build, a long debugging session, a noisy metric: those are often where I learn the most, even when they are painful.</p>
-                        <p>To me, DevSecOps is where policy meets the pipeline: scans, secrets, and review have to travel with the same rhythm as the deploy. Data engineering is the same discipline pointed at a different failure mode: schema drift, late-arriving data, and pipelines that need to be idempotent, not just fast. MLOps sits nearby too: models need reproducibility, deployment discipline, and monitoring like anything else running in production, sometimes with harder data problems on top.</p>
+                        <p>My 2025 internship at FPT Software gave me experience connecting a frontend, service layer, database, and Python analysis code. At VietinBank in Summer 2026, I worked on CI/CD and security workflows across a Kubernetes-based environment. Those roles made deployment and operational boundaries part of how I think about application code.</p>
+                        <p>Independent projects then let me examine narrower mechanisms in public: Raft persistence and retries, a userspace TCP/IP stack, page storage and query execution, local data and MLOps pipelines, GPU kernels, and a Linux character driver.</p>
                     </div>
 
                     <div class="about-reading-section about-reading-section--last">
-                        <h3 class="about-subheading">What changed this summer</h3>
-                        <p>Summer 2026 is where a lot of this stopped being theory. I spent it as a DevSecOps Engineering Intern at VietinBank, working across Jenkins and GitLab CI/CD pipelines for Java, Go, Python, and React services on a Kubernetes environment, wiring in security gates, secrets management, and service-to-service encryption. Outside of that, I kept building: an event-driven analytics platform to actually feel what idempotency and dead-letter handling mean when Kafka redelivers a message twice; a small data lakehouse to understand why "just re-run the pipeline" is a much harder promise to keep than it sounds; and a from-scratch Linux kernel build where I debugged early boot with GDB instead of reading about it.</p>
-                        <p>None of that was research, and none of it involved a lab or a publication; it was engineering, done by hand, mostly on my own machine, with real bugs and real fixes. The common thread is that I stopped asking only "does this work" and started asking "how does this fail, how is it deployed, how is it observed, and how would I explain this decision in a design review."</p>
+                        <h3 class="about-subheading">Where I am heading</h3>
+                        <p>I want to keep working where ML execution meets systems: GPU scheduling, hardware-aware optimization, efficient computer vision, Linux, and reproducible performance evaluation. Distributed systems and platform engineering remain part of that direction because ML infrastructure still has queues, retries, storage, deployment boundaries, and failure modes.</p>
+                        <p>The goal is not to collect more technologies. It is to understand a smaller number of mechanisms deeply enough to implement them, test them under failure or variability, and defend the resulting claims.</p>
                     </div>
 
                     <div class="about-reading-section">
@@ -110,7 +110,7 @@
                     </div>
 
                     <div class="about-reading-section about-reading-section--last">
-                        <p>I do not have everything figured out. I am still learning, still building, still trying to get better at the parts that matter once code leaves the laptop. If you care about distributed systems, platform engineering, data infrastructure, ML systems, or Linux, I would love to hear from you.</p>
+                        <p>If you work on ML systems, GPU performance, efficient vision, Linux, or distributed infrastructure, I would be glad to compare notes.</p>
                     </div>
                 </div>
             </section>

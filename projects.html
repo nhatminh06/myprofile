@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minh Pham - Projects</title>
-    <meta name="description" content="Distributed systems, security-proven platform engineering, data engineering, ML infrastructure, and Linux systems projects by Minh Pham: MatchSense, Aegis, Market Pulse, Linux Kernel Lab, and more.">
+    <meta name="description" content="Verified GPU, ML systems, Linux, distributed systems, backend, and infrastructure projects by Minh Pham, with evidence and explicit limitations.">
     <link rel="canonical" href="https://minhpham06.com/projects.html">
     <link rel="alternate" type="application/rss+xml" title="Minh Pham — Engineering Writing" href="/feed.xml">
     <meta property="og:title" content="Projects | Minh Pham">
-    <meta property="og:description" content="Real repositories: event-driven systems, GitOps security platforms, data lakehouses, Linux kernel work, and MLOps.">
+    <meta property="og:description" content="Public GPU experiments, Linux drivers, distributed systems, data platforms, and backend work with evidence and explicit scope boundaries.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://minhpham06.com/projects.html">
     <meta name="twitter:card" content="summary">
@@ -38,8 +38,35 @@
             <section class="projects-section">
                 <h2 class="home-section-heading">Engineering Projects by Area</h2>
                 <div class="projects-grid">
-                    <!-- ForgeCI -->
                     <div class="project-card" style="order: 1;">
+                        <div class="project-header"><h3>ConstraintForge</h3><span class="project-status completed">v0.1.0 research artifact</span></div>
+                        <p class="project-description">ML Systems &amp; GPU Performance: A Rust-first typed neural-network DAG with a deterministic CPU reference, wgpu/WGSL graph execution, GPU-resident intermediates, and bounded offline MatMul tuning.</p>
+                        <div class="project-tech-tags"><span>Rust</span><span>wgpu</span><span>WGSL</span><span>GPU timestamps</span></div>
+                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> five Apple M5/Metal sessions retained 6,000 GPU timestamp samples. Empirical-best agreement was 5/5 for the large workload and 2/5 for the small workload.</div></div>
+                        <p class="project-note">A descriptive one-device pilot, not a production compiler, general-purpose inference engine, significance claim, or universal speedup.</p>
+                        <div class="project-links"><a href="projects/constraintforge.html" class="project-link">Case Study →</a><a href="https://github.com/nhatminh06/constraintforge/blob/main/research/analysis/m8-phase2a-five-session-final-report.md" class="project-link" target="_blank" rel="noopener noreferrer">M8 Report</a><a href="https://github.com/nhatminh06/constraintforge" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+
+                    <div class="project-card" style="order: 2;">
+                        <div class="project-header"><h3>Linux Virtual Accelerator</h3><span class="project-status completed">Completed educational driver</span></div>
+                        <p class="project-description">Operating Systems: A Linux misc character device with synchronous ioctls, a bounded global submission queue, a kernel worker, per-open completion queues, blocking and nonblocking reads, and <code>poll()</code>.</p>
+                        <div class="project-tech-tags"><span>C</span><span>Linux kernel</span><span>QEMU</span><span>initramfs</span></div>
+                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> the final QEMU workflow passed 28 orchestration checks, including six guest tests, 20 reload cycles, static 32-bit compatibility, and benchmark artifact validation.</div></div>
+                        <p class="project-note">Software-only and educational. It does not implement physical GPU acceleration; QEMU timings measure a virtual control path.</p>
+                        <div class="project-links"><a href="projects/linux-virtual-accelerator.html" class="project-link">Case Study →</a><a href="https://github.com/nhatminh06/linux-virtual-accelerator/blob/main/docs/validation.md" class="project-link" target="_blank" rel="noopener noreferrer">Validation</a><a href="https://github.com/nhatminh06/linux-virtual-accelerator" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+
+                    <div class="project-card" style="order: 3;">
+                        <div class="project-header"><h3>RunDiff</h3><span class="project-status completed">Hosted application</span></div>
+                        <p class="project-description">Full-stack Tooling: A benchmark-regression review application that imports CSV samples, calculates median and p95 latency plus deterministic bootstrap intervals, and saves private reports for invite-only review.</p>
+                        <div class="project-tech-tags"><span>React</span><span>TypeScript</span><span>DeepSpace</span><span>Web Workers</span></div>
+                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> 32 unit tests and a separate local 17-test browser qualification cover analysis and authenticated review flows; hosted CI runs type-checks, unit tests, lint, and build.</div></div>
+                        <p class="project-note">Demo data is synthetic. Intervals depend on the implemented resampling assumptions, and authenticated browser tests are not part of hosted CI.</p>
+                        <div class="project-links"><a href="projects/rundiff.html" class="project-link">Case Study →</a><a href="https://rundiff-minh-2027.app.space/home" class="project-link" target="_blank" rel="noopener noreferrer">Live App</a><a href="https://github.com/nhatminh06/rundiff" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+
+                    <!-- ForgeCI -->
+                    <div class="project-card" style="order: 7;">
                         <div class="project-header"><h3>ForgeCI</h3><span class="project-status completed">Completed</span></div>
                         <p class="project-description">Distributed Systems: A CI engine built from scratch in Go to explore the control plane behind remote execution. It persists DAG state, schedules jobs across runners, freezes each submission as an immutable source snapshot, and delivers logs, artifacts, cache entries, and GitHub Checks through durable boundaries.</p>
                         <div class="project-tech-tags"><span>Go</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Apps</span><span>Content-addressed storage</span></div>
@@ -163,23 +190,23 @@
                     <div class="project-card project-card--moved" style="order: 13;">
                         <div class="project-header">
                             <h3>Personal Cognitive Load Monitor</h3>
-                            <span class="project-status completed">Sanitized Public Release</span>
+                            <span class="project-status active">Active educational platform</span>
                         </div>
                         <p class="project-description">
-                            MLOps: CogniFlow is an educational platform using deterministic synthetic cognitive-load proxy labels, with authenticated FastAPI prediction and model-information endpoints plus deterministic anomaly-event processing.
+                            Data / MLOps: CogniFlow connects Kafka ingestion, SeaweedFS Bronze storage, local Spark/Delta and Trino/dbt analytics, Airflow orchestration, online Flink/Redis features, and KFP/MLflow/KServe configuration.
                         </p>
                         <div class="project-tech-tags">
-                            <span>Python</span><span>FastAPI</span><span>SQLite</span><span>DVC / MLflow</span><span>GitHub Actions</span>
+                            <span>Python</span><span>Kafka</span><span>Spark / Delta</span><span>Trino / dbt</span><span>KFP / MLflow</span>
                         </div>
                         <div class="project-details">
                             <div class="project-highlights">
-                                <strong>Release evidence:</strong> canonical events, SHA-256 identities, rules, and alert outbox state persist in SQLite; conflicting or unverifiable replays return HTTP 409. Hosted tests, the coverage gate, and tree plus commit-range secret scanning passed for the published release.
+                                <strong>Qualification evidence:</strong> a local rehearsal exercised Kafka/Bronze, two Spark/Delta runs, two dbt builds, and six Airflow tasks. Separate records preserve qualification boundaries for serving and deployment components.
                             </div>
                         </div>
-                        <p class="project-note">Synthetic and nonclinical. This release does not claim Kubernetes or GCP deployment, an image release, clinical validation, or production operation.</p>
+                        <p class="project-note">Synthetic and nonclinical. Local evidence does not prove GKE/GCS operation, an approved production model, clinical validity, or cloud readiness.</p>
                         <div class="project-links">
                             <a href="https://github.com/nhatminh06/personal-cognitive-load-monitor" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-                            <a href="https://github.com/nhatminh06/personal-cognitive-load-monitor/tree/b7f3ddef1d30eb52e80887d27445c5724a198ce3" class="project-link" target="_blank" rel="noopener noreferrer">Release Commit</a>
+                            <a href="https://github.com/nhatminh06/personal-cognitive-load-monitor/blob/main/docs/evidence.md" class="project-link" target="_blank" rel="noopener noreferrer">Evidence Index</a>
                         </div>
                     </div>
 
@@ -295,10 +322,10 @@
                         </div>
                         <div class="project-details">
                             <div class="project-highlights">
-                                <strong>Verified evidence:</strong> the committed canonical bundle validates an analytical prediction against 50 measured FP16 iterations on one RTX 3050 Laptop GPU and preserves manifest, telemetry, calibration, and integrity checks.
+                                <strong>Verified evidence:</strong> on one RTX 3050 Laptop GPU capture, the large GEMM had about 5.86% absolute percentage error while the tiny GEMM had about 95.57%, exposing a substantial small-workload model limitation.
                             </div>
                         </div>
-                        <p class="project-note">Not cycle-accurate. One capture on one physical laptop GPU does not generalize to other devices, workloads, or every RTX 3050 Laptop GPU.</p>
+                        <p class="project-note">Not cycle-accurate. These workload-specific observations do not establish universal GPU-model accuracy or generalize to other devices.</p>
                         <div class="project-links">
                             <a href="projects/tensorforge.html" class="project-link">Case Study →</a>
                             <a href="https://nhatminh06.github.io/tensorforge/" class="project-link" target="_blank" rel="noopener noreferrer">Showcase</a>
@@ -312,16 +339,25 @@
                         <div class="project-header"><h3>EdgeCloud Vision Lab</h3><span class="project-status completed">Completed local experiment</span></div>
                         <p class="project-description">ML Systems: A latency-aware computer-vision scheduler that chooses between local and HTTP workers, injects controlled delay and outage phases, applies bounded local fallback, and exports versioned runs for deterministic replay.</p>
                         <div class="project-tech-tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>OpenCV</span></div>
-                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> the canonical capture moves through normal, delayed-edge, remote-down, and recovered phases; the public viewer replays committed events without a live backend.</div></div>
+                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> six policies were evaluated in a 100-frame CPU capture with controlled delay and outage phases; bounded fallback handled five observed fallback events, and the public viewer replays the committed run.</div></div>
                         <p class="project-note">Both CPU workers ran on one machine and the remote path used loopback HTTP. This is not a validated physical edge-to-cloud deployment.</p>
                         <div class="project-links"><a href="https://nhatminh06.github.io/edgecloud-vision-lab/" class="project-link" target="_blank" rel="noopener noreferrer">Replay Showcase</a><a href="https://github.com/nhatminh06/edgecloud-vision-lab/blob/main/docs/experiments/adaptive-failover.md" class="project-link" target="_blank" rel="noopener noreferrer">Experiment Evidence</a><a href="https://github.com/nhatminh06/edgecloud-vision-lab" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                    </div>
+
+                    <div class="project-card" style="order: 18;">
+                        <div class="project-header"><h3>MakerMedic</h3><span class="project-status completed">Secondary project</span></div>
+                        <p class="project-description">Linux Diagnostics: A CLI that collects bounded evidence, evaluates deterministic rules, blocks invalid downstream conclusions through a dependency graph, and surfaces the smallest supported upstream finding.</p>
+                        <div class="project-tech-tags"><span>Python</span><span>Linux</span><span>pytest</span><span>CLI</span></div>
+                        <div class="project-details"><div class="project-highlights"><strong>Verified evidence:</strong> 39 controlled scenarios cover seven diagnostic domains; support bundles use explicit allowlists and do not upload data or execute recommendations.</div></div>
+                        <p class="project-note">Most scenarios are simulated. They validate declared contracts, not accuracy for every real hardware, driver, or Linux failure.</p>
+                        <div class="project-links"><a href="https://github.com/nhatminh06/makermedic/blob/main/docs/validation.md" class="project-link" target="_blank" rel="noopener noreferrer">Validation</a><a href="https://github.com/nhatminh06/makermedic" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
                     </div>
 
                 </div>
 
                 <div class="projects-footer">
                     <h3>What I'm focused on</h3>
-                    <p>Most of my energy now goes into correctness at system boundaries: distributed execution in ForgeCI, consensus in QuorumKV, ambiguous remote outcomes in CommerceCore, and recovery in PgSentry, alongside low-level networking, database, and accelerator work. I iterate in public on GitHub.</p>
+                    <p>My current work centers on GPU execution and measurement, efficient ML systems, Linux internals, and distributed correctness. The repositories preserve evidence and scope boundaries so the project pages can distinguish implementation from inference.</p>
                 </div>
             </section>
         </main>

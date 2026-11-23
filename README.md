@@ -15,12 +15,11 @@ A static, multi-page site covering:
 
 ## Current focus
 
-- Distributed systems
-- Platform engineering
-- Backend engineering
-- Data engineering
-- ML systems
+- ML systems and GPU computing
+- Hardware-aware optimization and performance experiments
 - Linux and systems programming
+- Distributed systems and backend correctness
+- Efficient computer vision
 
 ## Tech
 
