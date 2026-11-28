@@ -126,15 +126,15 @@
       "repository": "nhatminh06/commercecore",
       "name": "CommerceCore",
       "slug": "commercecore",
-      "summary": "A correctness-focused commerce backend for inventory races, ambiguous payments, and at-least-once delivery.",
+      "summary": "A correctness-focused commerce backend with independent Consistency Lab verification and an interactive Cloudflare-hosted technical showcase.",
       "category": "Distributed Systems & Backend",
       "technologies": ["Java", "Spring Boot", "PostgreSQL", "Kafka", "gRPC"],
       "status": "Completed study",
       "featuredPriority": null,
-      "demoUrl": null,
+      "demoUrl": "https://commercecore.minhpham06.com/",
       "architectureUrl": "https://github.com/nhatminh06/commercecore/blob/main/docs/architecture.md",
       "evidenceUrl": "https://github.com/nhatminh06/commercecore#testing",
-      "limitations": "A bounded single-merchant correctness laboratory, not a complete storefront.",
+      "limitations": "A bounded single-merchant correctness laboratory. The public showcase serves a browser-only simulation and reviewed evidence; it does not run the Java, PostgreSQL, Kafka, or gRPC backend.",
       "evidenceSources": ["README.md", "docs/architecture.md"]
     },
     {
