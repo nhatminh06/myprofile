@@ -81,8 +81,8 @@
                         <p class="project-description">Backend Engineering: A correctness-first Spring backend for checkout under inventory contention, request retries, payment ambiguity, and message redelivery. A separate Payment Service provides a real PostgreSQL-backed gRPC ownership boundary rather than an in-process mock.</p>
                         <div class="project-tech-tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>gRPC</span><span>Kafka</span><span>Testcontainers</span></div>
                         <div class="project-details"><div class="project-highlights"><strong>Design highlight:</strong> a payment deadline does not become a false decline. CommerceCore persists <code>UNKNOWN</code>, then reconciles by looking up the provider's durable result without reauthorizing; stable request identity makes retries idempotent.</div></div>
-                        <p class="project-note">The project models one merchant and one currency; it is a correctness laboratory, not a complete commerce product.</p>
-<div class="project-links"><a href="projects/commercecore.html" class="project-link">Case Study →</a><a href="https://github.com/nhatminh06/commercecore" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
+                        <p class="project-note">The Cloudflare-hosted technical showcase contains a browser-only checkout simulation and reviewed Consistency Lab evidence. It does not run the Java, PostgreSQL, Kafka, or gRPC backend.</p>
+<div class="project-links"><a href="https://commercecore.minhpham06.com/" class="project-link" target="_blank" rel="noopener noreferrer">Live Showcase</a><a href="projects/commercecore.html" class="project-link">Case Study →</a><a href="https://github.com/nhatminh06/commercecore" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div>
                     </div>
 
                     <!-- PgSentry -->
