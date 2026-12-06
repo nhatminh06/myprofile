@@ -4090,3 +4090,24 @@ a {
     margin-bottom: 1.5rem;
   }
 }
+
+/* Terminal V2 overrides legacy rules declared earlier in this shared stylesheet. */
+:root { --terminal-bg: #101923; --terminal-bg-mid: #111a1e; --terminal-bg-end: #121e1b; --terminal-surface: #151f21; --terminal-line: #30403e; --terminal-text: #d7e1dc; --terminal-muted: #9caeb4; --terminal-blue: #91b5d4; --terminal-green: #8ebfac; }
+html, body { background: linear-gradient(135deg, var(--terminal-bg), var(--terminal-bg-mid) 52%, var(--terminal-bg-end)); color: var(--terminal-text); font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+.navbar { background: rgba(16,25,35,.94); border-bottom: 1px solid var(--terminal-line); box-shadow: none; }
+.navbar-logo, .dashboard-title-navbar { color: var(--terminal-green); font-family: inherit; }
+.navbar-nav a { color: var(--terminal-muted); border-radius: 0; }
+.navbar-nav a:hover, .navbar-nav a:focus, .navbar-nav li.active a { color: var(--terminal-blue); background: transparent; }
+.dashboard-card, .project-card, .research-card, .case-study { background: var(--terminal-surface); border: 1px solid var(--terminal-line); border-radius: 2px; box-shadow: none; }
+a, a:visited { color: var(--terminal-blue); }
+a:hover, a:focus { color: var(--terminal-green); }
+button, .btn, input[type="submit"] { background: transparent; color: var(--terminal-blue); border: 1px solid var(--terminal-line); border-radius: 2px; box-shadow: none; }
+.terminal-panel { background: rgba(21,31,33,.88); border: 1px solid var(--terminal-line); border-radius: 2px; }
+.footer-bar { border-top: 1px solid var(--terminal-line); background: transparent; box-shadow: none; }
+.case-study, .blog-post, .blog-post-content, .case-section { min-width: 0; max-width: 100%; }
+.blog-post-content p, .blog-post-content li, .case-section p, .case-section li { overflow-wrap: anywhere; }
+.blog-post-content pre, .case-section pre, .blog-post-content table, .case-section table { display: block; max-width: 100%; overflow-x: auto; }
+.blog-post-content table { table-layout: fixed; }
+.blog-post-content th, .blog-post-content td { overflow-wrap: anywhere; }
+.blog-post-title { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .navbar { position: static; } .navbar-nav { flex-wrap: wrap; } .directory-entry { grid-template-columns: 1fr; } .directory-entry span, .directory-entry small { grid-column: 1; } }
