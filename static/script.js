@@ -22,6 +22,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const main = document.querySelector('main');
   if (main) {
     main.id ||= 'main-content';
+    const brand = document.querySelector('.navbar-logo .dashboard-title-navbar');
+    if (brand) brand.textContent = 'minh@portfolio:~$';
+    const shell = document.querySelector('.dashboard-layout');
+    if (shell && !shell.querySelector('.filesystem-sidebar')) {
+      const links = [
+        ['README.md', '/index.html', '/'],
+        ['projects/', '/projects.html', '/projects/'],
+        ['research/', '/research.html'],
+        ['writing/', '/blog.html', '/blog/', '/notes.html', '/notes/'],
+        ['about/', '/about.html'],
+        ['contact/', '/contact.html']
+      ];
+      const sidebar = document.createElement('aside');
+      sidebar.className = 'filesystem-sidebar';
+      sidebar.setAttribute('aria-label', 'Portfolio files');
+      sidebar.innerHTML = `<h2>~/portfolio</h2><ul>${links.map(([label, href, ...aliases]) => {
+        const path = location.pathname;
+        const active = [href, ...aliases].includes(path) || (href === '/projects.html' && path.startsWith('/projects/')) || (href === '/blog.html' && path.startsWith('/blog/'));
+        return `<li><a href="${href}"${active ? ' aria-current="page"' : ''}>├─ ${label}</a></li>`;
+      }).join('')}</ul>`;
+      shell.insertBefore(sidebar, main);
+    }
     const skipLink = document.createElement('a');
     skipLink.className = 'skip-link';
     skipLink.href = `#${main.id}`;
@@ -35,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const filterButtons = document.querySelectorAll('.filter-btn');
   const blogCards = document.querySelectorAll('.blog-card');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (filterButtons.length > 0 && blogCards.length > 0) {
     filterButtons.forEach((button) => {
@@ -54,16 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
           const tags = card.getAttribute('data-tags');
           const visible = filter === 'all' || (tags && tags.includes(filter));
           card.style.display = visible ? 'block' : 'none';
-
-          if (visible && !reduceMotion) {
-            card.style.animation = 'fadeSlideUp 0.6s ease forwards';
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            }, 100);
-          }
         });
       });
     });
@@ -71,35 +82,38 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const terminalInput = document.querySelector('#terminal-command');
-document.querySelectorAll('footer a[href="/static/Resume.pdf"]').forEach((link) => link.remove());
 const terminalOutput = document.querySelector('#terminal-output');
 if (terminalInput && terminalOutput) {
+  const terminalForm = terminalInput.closest('form');
   const history = [];
   let historyIndex = 0;
   const commands = {
     help: 'help  whoami  pwd  ls  cd <section>  cat about.txt  clear  history',
     whoami: 'Minh Pham — CS + Mathematics @ University of Minnesota',
     pwd: '/home/minh/portfolio',
-    ls: 'projects/  research/  writing/  experience/  resume.pdf  about.txt',
+    ls: 'projects/  research/  writing/  experience/  about.txt',
     'cat about.txt': 'I build measurable systems across distributed software, Linux, cloud infrastructure, security, GPU performance, and ML systems.',
     'cd projects': 'Opening projects/ ...',
     'cd research': 'Opening research/ ...',
     'cd writing': 'Opening writing/ ...',
-    'cd experience': 'Opening about/ ...',
-    'cd resume.pdf': 'Opening resume.pdf ...'
+    'cd experience': 'Opening about/ ...'
   };
+  const runCommand = () => {
+    const command = terminalInput.value.trim().toLowerCase();
+    if (!command) return;
+    history.push(command);
+    historyIndex = history.length;
+    if (command === 'clear') terminalOutput.textContent = '';
+    else if (command === 'history') terminalOutput.textContent = history.map((item, index) => `${index + 1}  ${item}`).join('\n');
+    else if (commands[command]) { terminalOutput.textContent = commands[command]; if (command.startsWith('cd ')) setTimeout(() => { window.location.href = `${command.slice(3)}.html`; }, 120); }
+    else terminalOutput.textContent = `command not found: ${command}. Type help.`;
+    terminalInput.value = '';
+  };
+  terminalForm?.addEventListener('submit', (event) => { event.preventDefault(); runCommand(); });
   terminalInput.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') { event.preventDefault(); const options = ['help', 'whoami', 'pwd', 'ls', 'cd projects', 'cd research', 'cd writing', 'cat about.txt', 'clear', 'history']; const match = options.find((option) => option.startsWith(terminalInput.value.toLowerCase())); if (match) terminalInput.value = match; return; }
     if (event.key === 'ArrowUp') { event.preventDefault(); historyIndex = Math.max(0, historyIndex - 1); terminalInput.value = history[historyIndex] || ''; return; }
     if (event.key === 'ArrowDown') { event.preventDefault(); historyIndex = Math.min(history.length, historyIndex + 1); terminalInput.value = history[historyIndex] || ''; return; }
-    if (event.key !== 'Enter') return;
-    const command = terminalInput.value.trim().toLowerCase();
-    if (command) history.push(command);
-    historyIndex = history.length;
-    if (command === 'clear') terminalOutput.textContent = '';
-    else if (command === 'history') terminalOutput.textContent = history.map((item, index) => `${index + 1}  ${item}`).join('\n');
-    else if (commands[command]) { terminalOutput.textContent = commands[command]; if (command.startsWith('cd ')) setTimeout(() => { window.location.href = command === 'cd resume.pdf' ? '/static/Resume.pdf' : `${command.slice(3)}.html`; }, 120); }
-    else terminalOutput.textContent = `command not found: ${command}. Type help.`;
-    terminalInput.value = '';
+    if (event.key === 'Enter') { event.preventDefault(); runCommand(); }
   });
 }
