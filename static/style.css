@@ -4242,9 +4242,12 @@ button, .btn, input[type="submit"], .directory-filter { color: var(--terminal-bl
 button:hover, .btn:hover, input[type="submit"]:hover, .directory-filter:hover, .directory-filter.active { color: var(--terminal-green); background: transparent; border-color: var(--terminal-green); box-shadow: none; }
 .directory-filters { gap: 4px 14px; margin: 14px 0 20px; }
 .directory-filter { min-height: 36px; padding: 2px 0; border: 0; color: var(--terminal-blue); font-size: 12px; }
+.directory-filters .directory-filter { color: var(--terminal-blue) !important; -webkit-text-fill-color: var(--terminal-blue); background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 .directory-filter::before { content: "--"; color: var(--terminal-muted); }
 .directory-filter.active { color: var(--terminal-green); text-decoration: underline; text-underline-offset: 4px; }
 .directory-filter:hover { color: var(--terminal-text); text-decoration: underline; text-underline-offset: 4px; }
+.directory-filters .directory-filter.active, .directory-filters .directory-filter[aria-pressed="true"] { color: var(--terminal-green) !important; -webkit-text-fill-color: var(--terminal-green); }
+.directory-filters .directory-filter:hover, .directory-filters .directory-filter:focus-visible { color: var(--terminal-text) !important; -webkit-text-fill-color: var(--terminal-text); background: transparent !important; border-color: transparent !important; }
 .directory-filter:focus-visible { outline: 2px solid var(--terminal-focus); outline-offset: 3px; }
 .directory-entry small { color: var(--terminal-muted); font-size: 12px; line-height: 1.6; }
 .directory-entry em { color: var(--terminal-green); }
