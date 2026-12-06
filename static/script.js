@@ -69,3 +69,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+const terminalInput = document.querySelector('#terminal-command');
+document.querySelectorAll('footer a[href="/static/Resume.pdf"]').forEach((link) => link.remove());
+const terminalOutput = document.querySelector('#terminal-output');
+if (terminalInput && terminalOutput) {
+  const history = [];
+  let historyIndex = 0;
+  const commands = {
+    help: 'help  whoami  pwd  ls  cd <section>  cat about.txt  clear  history',
+    whoami: 'Minh Pham — CS + Mathematics @ University of Minnesota',
+    pwd: '/home/minh/portfolio',
+    ls: 'projects/  research/  writing/  experience/  resume.pdf  about.txt',
+    'cat about.txt': 'I build measurable systems across distributed software, Linux, cloud infrastructure, security, GPU performance, and ML systems.',
+    'cd projects': 'Opening projects/ ...',
+    'cd research': 'Opening research/ ...',
+    'cd writing': 'Opening writing/ ...',
+    'cd experience': 'Opening about/ ...',
+    'cd resume.pdf': 'Opening resume.pdf ...'
+  };
+  terminalInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') { event.preventDefault(); const options = ['help', 'whoami', 'pwd', 'ls', 'cd projects', 'cd research', 'cd writing', 'cat about.txt', 'clear', 'history']; const match = options.find((option) => option.startsWith(terminalInput.value.toLowerCase())); if (match) terminalInput.value = match; return; }
+    if (event.key === 'ArrowUp') { event.preventDefault(); historyIndex = Math.max(0, historyIndex - 1); terminalInput.value = history[historyIndex] || ''; return; }
+    if (event.key === 'ArrowDown') { event.preventDefault(); historyIndex = Math.min(history.length, historyIndex + 1); terminalInput.value = history[historyIndex] || ''; return; }
+    if (event.key !== 'Enter') return;
+    const command = terminalInput.value.trim().toLowerCase();
+    if (command) history.push(command);
+    historyIndex = history.length;
+    if (command === 'clear') terminalOutput.textContent = '';
+    else if (command === 'history') terminalOutput.textContent = history.map((item, index) => `${index + 1}  ${item}`).join('\n');
+    else if (commands[command]) { terminalOutput.textContent = commands[command]; if (command.startsWith('cd ')) setTimeout(() => { window.location.href = command === 'cd resume.pdf' ? '/static/Resume.pdf' : `${command.slice(3)}.html`; }, 120); }
+    else terminalOutput.textContent = `command not found: ${command}. Type help.`;
+    terminalInput.value = '';
+  });
+}

@@ -3,10 +3,10 @@
   "source": "live-github-api",
   "repositories": [
     {
-      "repository": "nhatminh06/aeigs",
-      "url": "https://github.com/nhatminh06/aeigs",
-      "description": "A self-hosted GitOps Kubernetes platform built to prove security and reliability controls under real, deliberate failure - not just to configure them.",
-      "homepage": "https://nhatminh06.github.io/aeigs/",
+      "repository": "nhatminh06/aegis",
+      "url": "https://github.com/nhatminh06/aegis",
+      "description": "A security-focused Kubernetes GitOps platform integrating delivery, supply-chain security, admission control, network isolation, recovery, and reproducible runtime testing.",
+      "homepage": "https://nhatminh06.github.io/aegis/",
       "topics": [],
       "pushedAt": "2026-11-20T07:02:22Z",
       "archived": false

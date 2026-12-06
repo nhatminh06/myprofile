@@ -17,5 +17,5 @@ The GitHub API returned 40 public repositories with pagination. Forks, course ex
 
 - Add concise descriptions to `tensorforge`, `quorumkv`, `wirestack`, and `pagedb`.
 - Add the existing showcase URL to `tensorforge` and `quorumkv`; add evidence or case-study URLs to `wirestack`, `pagedb`, `commercecore`, and `pgsentry` where useful.
-- Keep `aeigs` as the real repository identifier even though the display name is Aegis.
+- Keep `aegis` as the real repository identifier and use the live showcase at `nhatminh06.github.io/aegis/`.
 - Add a small, consistent topic set (for example `distributed-systems`, `ml-systems`, `cuda`, `raft`, `tcp`, `database`, or `gitops`) only where each topic accurately describes implemented work.
