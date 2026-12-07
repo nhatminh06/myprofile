@@ -29,7 +29,7 @@
       "demoUrl": null,
       "architectureUrl": "https://github.com/nhatminh06/linux-virtual-accelerator/blob/main/docs/architecture.md",
       "evidenceUrl": "https://github.com/nhatminh06/linux-virtual-accelerator/blob/main/docs/validation.md",
-      "limitations": "Software-only and validated under QEMU; runtime qualification did not enable KASAN, KCSAN, UBSAN, or lockdep, and the device does not accelerate GPU work.",
+      "limitations": "QEMU functional validation passed. Debug-kernel and race-detection qualification remains incomplete because KASAN, KCSAN, UBSAN, and lockdep were not enabled; the device does not accelerate GPU work.",
       "evidenceSources": ["README.md", "docs/validation.md", "docs/testing.md", "docs/limitations.md"]
     },
     {
