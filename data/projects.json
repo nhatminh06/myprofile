@@ -7,7 +7,7 @@
       "name": "WireStack",
       "slug": "wirestack",
       "summary": "A C++20 userspace Ethernet/IP stack with TCP retransmission, Reno/NewReno congestion control, SACK recovery, and Linux TAP interoperability tests.",
-      "category": "Linux & Systems",
+      "category": "Networking",
       "technologies": ["C++20", "Linux TAP", "TCP/IP", "CTest"],
       "status": "Active learning project",
       "featuredPriority": 1,
@@ -22,7 +22,7 @@
       "name": "Linux Virtual Accelerator",
       "slug": "linux-virtual-accelerator",
       "summary": "An educational Linux misc driver with synchronous ioctls, bounded asynchronous submission, per-open completions, blocking reads, and poll integration.",
-      "category": "Linux & Systems",
+      "category": "Systems Software & Linux",
       "technologies": ["C", "Linux kernel", "QEMU", "ioctl"],
       "status": "Completed educational driver",
       "featuredPriority": 2,
@@ -37,7 +37,7 @@
       "name": "Aegis",
       "slug": "aegis",
       "summary": "A security-focused Kubernetes GitOps platform integrating delivery, supply-chain security, admission control, network isolation, recovery, and reproducible runtime testing.",
-      "category": "DevOps & Distributed Infrastructure",
+      "category": "Infrastructure & Security",
       "technologies": ["Kubernetes", "kind", "K3s", "FluxCD", "Cilium", "Hubble", "Kyverno", "Cosign", "Trivy", "Syft", "SOPS", "age", "Prometheus", "Grafana", "GitHub Actions", "Go", "Python", "Docker", "Helm"],
       "status": "Completed infrastructure lab",
       "featuredPriority": 3,
@@ -52,7 +52,7 @@
       "name": "CogniFlow",
       "slug": "cogniflow",
       "summary": "An educational data-engineering and MLOps platform with locally qualified Kafka, Spark/Delta, Trino/dbt and Airflow pipelines, plus a separate Cloudflare Worker/D1 focus-session MVP.",
-      "category": "DevOps & Distributed Infrastructure",
+      "category": "Backend & Data Infrastructure",
       "technologies": ["Kafka", "Spark", "Delta Lake", "Trino", "dbt", "Airflow", "Cloudflare Workers", "D1"],
       "status": "Cloudflare V0.1 deployed; data-platform modules locally qualified",
       "featuredPriority": 4,
@@ -67,7 +67,7 @@
       "name": "CommerceCore",
       "slug": "commercecore",
       "summary": "A correctness-focused commerce backend using PostgreSQL concurrency controls, idempotent payment handling, a transactional Kafka outbox, and gRPC service boundaries.",
-      "category": "Software & Data Engineering",
+      "category": "Backend & Data Infrastructure",
       "technologies": ["Java", "Spring Boot", "PostgreSQL", "Kafka", "gRPC"],
       "status": "Completed study",
       "featuredPriority": 5,
@@ -78,14 +78,14 @@
       "evidenceSources": ["README.md", "docs/architecture.md"]
     },
     {
-      "repository": "nhatminh06/market-pulse", "name": "Market Pulse", "slug": "market-pulse", "summary": "A local Iceberg lakehouse with incremental OHLCV ingestion, bronze/silver/gold dbt transformations, Airflow orchestration, and data-quality gates.", "category": "Software & Data Engineering", "technologies": ["Apache Iceberg", "MinIO", "Trino", "dbt", "Airflow", "Terraform"], "status": "Local data-engineering platform", "featuredPriority": 6, "demoUrl": "https://nhatminh06.github.io/market-pulse/", "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/market-pulse", "limitations": "The Compose lakehouse runs locally; Kubernetes qualification covers disposable StatsD and MinIO pilots, not the full lakehouse. The M5.1 performance baseline is blocked.", "evidenceSources": ["README.md", "docs/architecture-and-evidence.md", "docs/testing.md"]
+      "repository": "nhatminh06/market-pulse", "name": "Market Pulse", "slug": "market-pulse", "summary": "A local Iceberg lakehouse with incremental OHLCV ingestion, bronze/silver/gold dbt transformations, Airflow orchestration, and data-quality gates.", "category": "Backend & Data Infrastructure", "technologies": ["Apache Iceberg", "MinIO", "Trino", "dbt", "Airflow", "Terraform"], "status": "Local data-engineering platform", "featuredPriority": 6, "demoUrl": "https://nhatminh06.github.io/market-pulse/", "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/market-pulse", "limitations": "The Compose lakehouse runs locally; Kubernetes qualification covers disposable StatsD and MinIO pilots, not the full lakehouse. The M5.1 performance baseline is blocked.", "evidenceSources": ["README.md", "docs/architecture-and-evidence.md", "docs/testing.md"]
     },
     {
       "repository": "nhatminh06/constraintforge",
       "name": "ConstraintForge",
       "slug": "constraintforge",
       "summary": "A Rust-first GPU graph executor and bounded autotuning research prototype with reproducible Apple M5/Metal experiments.",
-      "category": "ML Systems & GPU Performance",
+      "category": "GPU & High-Performance Computing",
       "technologies": ["Rust", "wgpu", "WGSL", "GPU compute"],
       "status": "v0.1.0 research artifact",
       "featuredPriority": null,
@@ -100,7 +100,7 @@
       "name": "RunDiff",
       "slug": "rundiff",
       "summary": "A benchmark-regression review application with local CSV analysis, deterministic bootstrap intervals, private reports, and invite-only review.",
-      "category": "Distributed Systems & Backend",
+      "category": "Developer Tools",
       "technologies": ["React", "TypeScript", "DeepSpace", "Web Workers"],
       "status": "Hosted application",
       "featuredPriority": null,
@@ -115,7 +115,7 @@
       "name": "TensorForge",
       "slug": "tensorforge",
       "summary": "An analytical accelerator model paired with measured PyTorch/CUDA validation on one RTX 3050 Laptop GPU.",
-      "category": "ML Systems & GPU Performance",
+      "category": "GPU & High-Performance Computing",
       "technologies": ["Python", "PyTorch", "CUDA", "NVML"],
       "status": "Feature-frozen portfolio study",
       "featuredPriority": null,
@@ -130,7 +130,7 @@
       "name": "QuorumKV",
       "slug": "quorumkv",
       "summary": "A Raft key-value store with persistent state, linearizable reads, retry deduplication, snapshots, and captured leader failover.",
-      "category": "Distributed Systems & Backend",
+      "category": "Distributed Systems",
       "technologies": ["Go", "Raft", "TCP", "WAL"],
       "status": "Feature-frozen portfolio study",
       "featuredPriority": null,
@@ -145,7 +145,7 @@
       "name": "ForgeCI",
       "slug": "forgeci",
       "summary": "A distributed CI control plane with fenced leases, exact source revisions, durable recovery, and remote runners.",
-      "category": "Distributed Systems & Backend",
+      "category": "Distributed Systems",
       "technologies": ["Go", "gRPC", "PostgreSQL", "GitHub Apps"],
       "status": "Completed study",
       "featuredPriority": null,
@@ -160,7 +160,7 @@
       "name": "EdgeCloud Vision Lab",
       "slug": "edgecloud-vision-lab",
       "summary": "A latency-aware vision scheduler with controlled failure injection, bounded local fallback, and reproducible experiment replay.",
-      "category": "ML Systems & GPU Performance",
+      "category": "GPU & High-Performance Computing",
       "technologies": ["Python", "PyTorch", "FastAPI", "OpenCV"],
       "status": "Completed local experiment",
       "featuredPriority": null,
@@ -175,7 +175,7 @@
       "name": "PageDB",
       "slug": "pagedb",
       "summary": "A C23 database engine with persistent pages, a buffer pool, heaps, B+ trees, physical operators, and a read-only SQL subset.",
-      "category": "Operating Systems & Networking",
+      "category": "Databases & Storage",
       "technologies": ["C23", "CMake", "SQL", "B+ tree"],
       "status": "In progress",
       "featuredPriority": null,
@@ -190,7 +190,7 @@
       "name": "PgSentry",
       "slug": "pgsentry",
       "summary": "A PostgreSQL reliability lab covering failover, partitions, migration safety, WAL archiving, PITR, and observability.",
-      "category": "Platform Engineering & Infrastructure",
+      "category": "Databases & Storage",
       "technologies": ["PostgreSQL", "Patroni", "Terraform", "Prometheus"],
       "status": "Completed lab",
       "featuredPriority": null,
@@ -201,20 +201,20 @@
       "evidenceSources": ["README.md", "docs/architecture.md", "docs/evidence.md"]
     },
     {
-      "repository": "nhatminh06/matchsense", "name": "MatchSense", "slug": "matchsense", "summary": "Event-driven football analytics with idempotent ingestion and cross-service tracing.", "category": "Earlier Projects & Labs", "technologies": ["Go", "FastAPI", "Kafka", "Redis"], "status": "Earlier project", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/matchsense", "limitations": "Events are simulator-generated.", "evidenceSources": ["README.md"]
+      "repository": "nhatminh06/matchsense", "name": "MatchSense", "slug": "matchsense", "summary": "Event-driven football analytics with idempotent ingestion and cross-service tracing.", "category": "Distributed Systems", "technologies": ["Go", "FastAPI", "Kafka", "Redis"], "status": "Earlier project", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/matchsense", "limitations": "Events are simulator-generated.", "evidenceSources": ["README.md"]
     },
     {
-      "repository": "nhatminh06/linux-kernel-lab", "name": "Linux Kernel Lab", "slug": "linux-kernel-lab", "summary": "A custom QEMU boot, GDB early-boot workflow, and message-oriented character device driver.", "category": "Earlier Projects & Labs", "technologies": ["C", "Linux", "QEMU", "GDB"], "status": "Completed lab", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/linux-kernel-lab", "limitations": "A focused learning lab, not a general kernel distribution.", "evidenceSources": ["README.md"]
+      "repository": "nhatminh06/linux-kernel-lab", "name": "Linux Kernel Lab", "slug": "linux-kernel-lab", "summary": "A custom QEMU boot, GDB early-boot workflow, and message-oriented character device driver.", "category": "Systems Software & Linux", "technologies": ["C", "Linux", "QEMU", "GDB"], "status": "Completed lab", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/linux-kernel-lab", "limitations": "A focused learning lab, not a general kernel distribution.", "evidenceSources": ["README.md"]
     },
     {
-      "repository": "nhatminh06/company-research", "name": "Company Research", "slug": "company-research", "summary": "A full-stack company research application with pgvector retrieval and streamed candidate-fit evaluation.", "category": "Earlier Projects & Labs", "technologies": ["TypeScript", "Node.js", "pgvector", "SSE"], "status": "Earlier project", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/company-research", "limitations": "No public hosted demonstration is recorded.", "evidenceSources": ["README.md"]
+      "repository": "nhatminh06/company-research", "name": "Company Research", "slug": "company-research", "summary": "A full-stack company research application with pgvector retrieval and streamed candidate-fit evaluation.", "category": "Backend & Data Infrastructure", "technologies": ["TypeScript", "Node.js", "pgvector", "SSE"], "status": "Earlier project", "featuredPriority": null, "demoUrl": null, "architectureUrl": null, "evidenceUrl": "https://github.com/nhatminh06/company-research", "limitations": "No public hosted demonstration is recorded.", "evidenceSources": ["README.md"]
     },
     {
       "repository": "nhatminh06/makermedic",
       "name": "MakerMedic",
       "slug": "makermedic",
       "summary": "A Linux diagnostic toolkit that connects bounded evidence to deterministic rules and dependency-aware root findings across AI, robotics, and maker environments.",
-      "category": "Earlier Projects & Labs",
+      "category": "Systems Software & Linux",
       "technologies": ["Python", "Linux", "pytest", "CLI"],
       "status": "Completed diagnostic toolkit",
       "featuredPriority": null,
